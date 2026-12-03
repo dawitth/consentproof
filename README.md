@@ -93,7 +93,9 @@ This does not stop someone with write access and the secret from rewriting the w
 
 ## Deploy
 
-Any Node host works. Requirements: Node 20+, one writable directory, one environment variable for the secret.
+**Cloudflare Workers + D1 (free, recommended):** see [DEPLOY-CLOUDFLARE.md](DEPLOY-CLOUDFLARE.md). The Worker lives in `worker.mjs` and shares the hashing code with the Node server.
+
+**Any Node host** works too. Requirements: Node 20+, one writable directory, one environment variable for the secret.
 
 ```bash
 CONSENTPROOF_SECRET=... CONSENTPROOF_TOKEN=... PORT=8080 node server.mjs

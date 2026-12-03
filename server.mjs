@@ -2,7 +2,7 @@ import http from "node:http";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { append, all, verify, hashIp, token, LOG_FILE } from "./lib/chain.mjs";
+import { append, all, verify, hashIp, newId, token, LOG_FILE, SECRET } from "./lib/chain.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 8080);
@@ -89,7 +89,7 @@ const server = http.createServer(async (req, res) => {
         bannerText: String(body.bannerText || "").slice(0, 2000),
         url: String(body.url || "").slice(0, 1000),
         visitor: String(body.visitor || "").slice(0, 64),
-        ip: hashIp(clientIp(req)),
+        ip: hashIp(clientIp(req), SECRET),
         ua: String(req.headers["user-agent"] || "").slice(0, 300),
       });
       return json(res, 201, {

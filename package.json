@@ -5,11 +5,22 @@
   "description": "Proof of consent, not another popup. Append-only, hash-chained consent records you can hand to an auditor.",
   "type": "module",
   "license": "MIT",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "start": "node server.mjs",
     "dev": "node --watch server.mjs",
     "test": "node --test"
   },
-  "files": ["server.mjs", "lib/", "public/", "README.md", "LICENSE"]
+  "files": [
+    "server.mjs",
+    "lib/",
+    "public/",
+    "README.md",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12"
+  }
 }

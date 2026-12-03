@@ -93,7 +93,11 @@ This does not stop someone with write access and the secret from rewriting the w
 
 ## Deploy
 
-**Cloudflare Workers + D1 (free, recommended):** see [DEPLOY-CLOUDFLARE.md](DEPLOY-CLOUDFLARE.md). The Worker lives in `worker.mjs` and shares the hashing code with the Node server.
+**Netlify (Functions + Blobs):** see [DEPLOY-NETLIFY.md](DEPLOY-NETLIFY.md) — one click from this repo, no database to set up.
+
+**Cloudflare Workers + D1:** see [DEPLOY-CLOUDFLARE.md](DEPLOY-CLOUDFLARE.md).
+
+Both share the same handler and hashing code, so a record hashed on one platform verifies on the other.
 
 **Any Node host** works too. Requirements: Node 20+, one writable directory, one environment variable for the secret.
 

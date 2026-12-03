@@ -7,7 +7,7 @@
 
 [[redirects]]
   from = "/healthz"
-  to = "/.netlify/functions/api/healthz"
+  to = "/api/healthz"
   status = 200
 
 [[headers]]

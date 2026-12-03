@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: consentproof
+    runtime: node
+    plan: free
+    buildCommand: "echo no build step"
+    startCommand: "node server.mjs"
+    healthCheckPath: /healthz
+    envVars:
+      - key: CONSENTPROOF_SECRET
+        generateValue: true
+      - key: CONSENTPROOF_TOKEN
+        generateValue: true
+      - key: NODE_VERSION
+        value: "20"
